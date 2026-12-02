@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Стрічка статей{% endblock %}
+
+{% block body %}
+<section class="articles-section">
+    <h1 class="articles-heading">Статті</h1>
+
+    <div class="articles-list">
+
+        {% if articles|length > 0%}
+            {% for el in articles %}
+            <article class="article-card">
+                <div class="article-meta">Дата: {{ el.date.date() }}</div>
+                <h2 class="article-title">{{ el.title }}</h2>
+                <p class="article-excerpt">{{ el.intro }}</p>
+                <a href="/posts/{{ el.id }}" class="btn">Відкрити</a>
+            </article>
+            {% endfor %}
+        {% else %}
+        <p>Не опубліковано жодної статті :( <p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

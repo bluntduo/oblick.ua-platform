@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="{{ url_for('index') }}" class="logo">oblick.ua</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Головна сторінка</a>
+            <a href="{{ url_for('about') }}">Про нас</a>
+            <a href="{{ url_for('posts') }}">Статті</a>
+            <a class="btn btn-warning" href="{{ url_for('create_article') }}">Створити статтю</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

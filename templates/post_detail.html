@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+<article class="single-article">
+    <a href="/posts" class="back-link">← Повернутися </a>
+
+    <header class="single-article-header">
+        <h1 class="single-article-title">{{ article.title }}</h1>
+        {% if article.intro %}
+        <p class="single-article-lead">{{ article.intro }}</p>
+        {% endif %}
+    </header>
+
+    <div class="single-article-content">{{ article.text }}</div>
+    <div class="single-article-meta">Опубліковано: {{ article.date.date() }}</div>
+    <a href="/posts/{{ article.id }}/delete" class="btn btn-danger">Видалити</a>
+    <a href="/posts/{{ article.id }}/update" class="btn btn-danger">Редагувати статтю</a>
+
+
+</article>
+{% endblock %}

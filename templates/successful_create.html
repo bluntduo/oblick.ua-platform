@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Успіх!{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <h1>Стаття успішно створена!</h1>
+    <a href="{{ url_for('post_detail', id=article.id) }}" class="btn">Переглянути статтю</a>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Редагування статті{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <h1>Редагувати статтю</h1>
+    <form method="post">
+        <input type="text" name="title" id="title" class="form-control" value=" {{ article.title }}"placeholder="Заголовок статті..." required><br>
+        <textarea name="intro" id="intro" class="form-control" placeholder="Вступ до статті..." required> {{article.intro}}</textarea><br>
+        <textarea name="text" id="text" class="form-control" placeholder="Текст статті..." required>{{article.text}}</textarea><br>
+        <input type="submit" class="btn" value="Редагувати">
+    </form>
+</div>
+{% endblock %}

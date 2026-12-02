@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Статю видалено!{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <h1>Вашу статтю успішно видалено!</h1>
+    <a href="{{ url_for('posts') }}" class="btn">Повернутися до статтей</a>
+</div>
+{% endblock %}
