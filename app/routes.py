@@ -1,11 +1,65 @@
-from flask import render_template, redirect, url_for, request
+from flask import render_template, redirect, url_for, request, flash
+from flask_login import login_user, logout_user, login_required
+from werkzeug.security import check_password_hash, generate_password_hash
 from app import app, db
-from app.models import Article
+from app.models import Article, User
 
 @app.route('/')
 @app.route('/home')
 def index():
     return render_template("index.html")
+
+@app.route('/login', methods=['GET', 'POST'])
+def login_page():
+    login = request.form.get('login')
+    password = request.form.get('password')
+
+    if request.method == 'POST':
+        if login and password:
+            user = User.query.filter_by(login=login).first()
+            if user and check_password_hash(user.password, password):
+                login_user(user)
+                return redirect(url_for('index'))
+            else:
+                flash('Невірний логін або пароль')
+        else:
+            flash('Заповніть обидва поля')
+
+    return render_template('login.html')
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    login = request.form.get('login')
+    password = request.form.get('password')
+    password2 = request.form.get('password2')
+
+    if request.method == 'POST':
+        if not (login and password and password2):
+            flash('Заповніть усі поля')
+        elif password != password2:
+            flash('Паролі не співпадають, спробуйте ще раз')
+        elif User.query.filter_by(login=login).first():
+            flash('Цей логін уже зайнятий, введіть інший')
+        else:
+            hash_pwd = generate_password_hash(password, method='pbkdf2:sha256')
+            new_user = User(login=login, password=hash_pwd)
+            db.session.add(new_user)
+            db.session.commit()
+            return redirect(url_for('login_page'))
+        
+    return render_template('register.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
+
+
+@app.route('/account')
+def account():
+    return render_template('account.html')
+
 
 
 @app.route('/about')
@@ -77,6 +131,7 @@ def post_update(id):
 
 
 @app.route('/create_article', methods=['POST', 'GET'])
+@login_required
 def create_article():
     if request.method == "POST":
         title = request.form['title']

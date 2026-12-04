@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Про нас{% endblock %}
+{% block title %}Головна сторінка{% endblock %}
 
 {% block body %}
 <div class="hero">
-    <h1>Про oblick</h1>
-    <p>Невеликий сайт для статей і нотаток, на якому я вирішив потренуватися з базою даних SQLite3 та написати щось толкове на Flask ^_^ </p>
-    <a href="{{ url_for('index') }}" class="btn">Головна сторінка</a>
+    <h1>Це oblick<h1>
+    <p>Читай і пиши, не шиши а роби!</p>
+    <a href="{{ url_for('posts') }}" class="btn">Перейти до статей</a>
 </div>
 {% endblock %}

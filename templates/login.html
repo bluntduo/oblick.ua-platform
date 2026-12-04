@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Авторизація{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <h1>Увійти в свій кабінет</h1>
+    <form method="post">
+        <input type="string" name="login" class="form-control" placeholder="Логін" required><br>
+        <input type="string" name="password" class="form-control" placeholder="Пароль" required><br>
+        <input type="submit" class="btn" value="Авторизуватися">
+        <p> Ще Немаєте власного кабінета?</p>
+        <a href="/register" class="back-link"> Зареєструватися </a>
+
+
+    </form>
+</div>
+{% endblock %}

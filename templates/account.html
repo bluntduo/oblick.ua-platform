@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Мій кабінет{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <h1>Мій кабінет<h1>
+    <p>Як сі маєш?!</p>
+    <a href="{{ url_for('logout')}}"> <button type="button">Вийти з кабінета</button></a>
+</div>
+{% endblock %}
