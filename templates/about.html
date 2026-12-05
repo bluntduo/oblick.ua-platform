@@ -1,11 +1,38 @@
-{% extends "base.html" %}
+ʼ{% extends "base.html" %}
 
-{% block title %}Головна сторінка{% endblock %}
+{% block title %}Про нас — oblick.ua{% endblock %}
 
 {% block body %}
-<div class="hero">
-    <h1>Це oblick<h1>
-    <p>Читай і пиши, не шиши а роби!</p>
-    <a href="{{ url_for('posts') }}" class="btn">Перейти до статей</a>
-</div>
+<section class="about-page">
+    <div class="about-hero">
+        <h1>Про oblick.ua</h1>
+        <p class="about-lead">
+            Простий простір для тих, хто хоче ділитися думками, нотатками та статтями без зайвого шуму.
+        </p>
+    </div>
+
+    <div class="about-cards">
+        <div class="about-card">
+            <h2>Навіщо створено</h2>
+            <p>
+                Щоб можна було швидко зайти, написати матеріал по суті та почитати тексти інших авторів у чистому інтерфейсі.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>Як усе влаштовано</h2>
+            <p>
+                Реєструєшся, створюєш статті через особистий кабінет, редагуєш їх у будь-який момент і стежиш за своїми публікаціями в одному місці.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-cta">
+        <p>Готовий написати свій перший текст або почитати стрічку?</p>
+        <div class="about-actions">
+            <a href="{{ url_for('posts') }}" class="btn">До статей</a>
+            <a href="{{ url_for('create_article') }}" class="btn btn-secondary">Створити статтю</a>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -6,11 +6,19 @@
 <div class="hero">
     <h1>Увійти в свій кабінет</h1>
     <form method="post">
-        <input type="string" name="login" class="form-control" placeholder="Логін" required><br>
-        <input type="string" name="password" class="form-control" placeholder="Пароль" required><br>
+        <input type="text" name="login" class="form-control" placeholder="Логін" required><br>
+        <input type="password" name="password" class="form-control" placeholder="Пароль" required><br>
         <input type="submit" class="btn" value="Авторизуватися">
         <p> Ще Немаєте власного кабінета?</p>
         <a href="/register" class="back-link"> Зареєструватися </a>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash-error">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
 
 
     </form>

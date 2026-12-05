@@ -15,6 +15,7 @@
 
     <div class="single-article-content">{{ article.text }}</div>
     <div class="single-article-meta">Опубліковано: {{ article.date.date() }}</div>
+    <div class="single-article-meta">Автор: {{ article.user_id }}</div>
     <a href="/posts/{{ article.id }}/delete" class="btn btn-danger">Видалити</a>
     <a href="/posts/{{ article.id }}/update" class="btn btn-danger">Редагувати статтю</a>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +9,15 @@
 <body>
 
     <header>
-        <a href="{{ url_for('index') }}" class="logo">oblick.ua</a>
+        <a href="{{ url_for('main_page') }}" class="logo">oblick.ua</a>
         <nav>
-            <a href="{{ url_for('index') }}">Головна сторінка</a>
+            <a href="{{ url_for('main_page') }}">Головна сторінка</a>
             <a href="{{ url_for('about') }}">Про нас</a>
             <a href="{{ url_for('posts') }}">Статті</a>
             {% if current_user.is_authenticated %}
-            <a href="{{ url_for('account')}}"> Мій кабінет </a>
+                <a href="{{ url_for('account') }}">Мій кабінет</a>
             {% else %}
-            <a href="{{ url_for('login_page')}}"> Авторизуватися </a>
+                <a href="{{ url_for('login_page') }}">Авторизуватися</a>
             {% endif %}
             <a class="btn btn-warning" href="{{ url_for('create_article') }}">Створити статтю</a>
         </nav>
@@ -27,8 +27,43 @@
         {% block body %}{% endblock %}
     </main>
 
-    <footer>
-        <p>&copy; 2026 All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="{{ url_for('main_page') }}" class="footer-logo">oblick.ua</a>
+                <p class="footer-desc">
+                    Платформа для публікації статей, нотаток та авторських матеріалів.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Навігація</h4>
+                <a href="{{ url_for('main_page') }}">Головна сторінка</a>
+                <a href="{{ url_for('about') }}">Про нас</a>
+                <a href="{{ url_for('posts') }}">Статті</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Кабінет</h4>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('account') }}">Мій кабінет</a>
+                    <a href="{{ url_for('create_article') }}">Створити статтю</a>
+                {% else %}
+                    <a href="{{ url_for('login_page') }}">Авторизуватися</a>
+                    <a href="{{ url_for('create_article') }}">Створити статтю</a>
+                {% endif %}
+            </div>
+
+            <div class="footer-col">
+                <h4>Контакти та інфо</h4>
+                <a href="mailto:support@oblick.ua">support@oblick.ua</a>
+                <a href="{{ url_for('about') }}">Про проєкт</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 oblick.ua. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>

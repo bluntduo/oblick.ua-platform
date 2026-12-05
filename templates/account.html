@@ -1,11 +1,49 @@
 {% extends "base.html" %}
 
-{% block title %}Мій кабінет{% endblock %}
+{% block title %}Особистий кабінет{% endblock %}
 
 {% block body %}
-<div class="hero">
-    <h1>Мій кабінет<h1>
-    <p>Як сі маєш?!</p>
-    <a href="{{ url_for('logout')}}"> <button type="button">Вийти з кабінета</button></a>
-</div>
+<section class="account-page">
+    <div class="account-header">
+        <div>
+            <h1 class="account-title">Вітаємо, {{ current_user.login }}!</h1>
+            <p class="account-subtitle">Керуйте своїми статтями та профілем на oblick.ua</p>
+        </div>
+
+        <div class="account-actions">
+            <a href="{{ url_for('create_article') }}" class="btn">+ Нова стаття</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Вийти з кабінета</a>
+        </div>
+    </div>
+
+    <div class="account-section-top">
+        <h2>Мої статті</h2>
+        <span class="articles-count">{{ articles|length }}</span>
+    </div>
+
+    {% if articles %}
+        <div class="articles-grid">
+            {% for article in articles %}
+                <article class="article-card">
+                    <div class="article-card-top">
+                        <span class="article-date">{{ article.date.strftime('%d.%m.%Y · %H:%M') }}</span>
+                    </div>
+
+                    <h3 class="article-title">{{ article.title }}</h3>
+                    <p class="article-intro">{{ article.intro }}</p>
+
+                    <div class="article-card-footer">
+                        <a href="{{ url_for('post_detail', id=article.id) }}" class="card-link">Читати</a>
+                        <a href="{{ url_for('post_update', id=article.id) }}" class="card-link">Редагувати</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>У вас поки немає створених статей.</p>
+            <a href="{{ url_for('create_article') }}" class="btn">Створити першу статтю</a>
+        </div>
+    {% endif %}
+</section>
 {% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}oblick.ua — читай і пиши статті{% endblock %}
+
+{% block body %}
+<section class="home-page">
+    <div class="hero">
+        <span class="hero-badge">Платформа для авторських статей</span>
+        <h1>Це oblick.ua</h1>
+        <p>Читай і пиши — не сиди, а роби!</p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('posts') }}" class="btn">Перейти до статей</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('create_article') }}" class="btn btn-secondary">Написати статтю</a>
+            {% else %}
+                <a href="{{ url_for('login_page') }}" class="btn btn-secondary">Увійти в кабінет</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="home-features">
+        <div class="feature-card">
+            <h3>Читай без зайвого</h3>
+            <p>Стрічка статей від авторів платформи у чистому інтерфейсі, де нічого не відволікає від тексту.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Публікуй за хвилину</h3>
+            <p>Заголовок, короткий вступ і текст — без складних налаштувань та зайвих полів.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Керуй у кабінеті</h3>
+            <p>Усі твої матеріали зібрані в особистому профілі — будь-яку статтю можна оновити в один клік.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
