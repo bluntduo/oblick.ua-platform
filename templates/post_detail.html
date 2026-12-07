@@ -4,7 +4,7 @@
 
 {% block body %}
 <article class="single-article">
-    <a href="/posts" class="back-link">← Повернутися </a>
+    <a href="{{ url_for('posts') }}" class="back-link">← Повернутися</a>
 
     <header class="single-article-header">
         <h1 class="single-article-title">{{ article.title }}</h1>
@@ -15,12 +15,15 @@
 
     <div class="single-article-content">{{ article.text }}</div>
     <div class="single-article-meta">Опубліковано: {{ article.date.date() }}</div>
-    <div class="single-article-meta">Автор: {{ article.author.login }}</div>
-    {% if article.author.id == current_user.id %}
-    <a href="/posts/{{ article.id }}/delete" class="btn btn-danger">Видалити</a>
-    <a href="/posts/{{ article.id }}/update" class="btn btn-danger">Редагувати статтю</a>
+    <div class="single-article-meta">
+        Автор: <a href="{{ url_for('author_account', login=article.author.login) }}" class="author-link">{{ article.author.login }}</a>
+    </div>
+
+    {% if current_user.is_authenticated and article.author.id == current_user.id %}
+    <div class="article-actions">
+        <a href="{{ url_for('post_update', id=article.id) }}" class="btn">Редагувати статтю</a>
+        <a href="{{ url_for('post_delete', id=article.id) }}" class="btn btn-danger">Видалити</a>
+    </div>
     {% endif %}
-
-
 </article>
 {% endblock %}
