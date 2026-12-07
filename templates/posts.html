@@ -11,7 +11,7 @@
         {% if articles|length > 0%}
             {% for el in articles %}
             <article class="article-card">
-                <div class="article-meta">Автор: {{ current_user.login }}</div>
+                <div class="article-meta">Автор: {{ el.author.login }}</div>
                 <div class="article-meta">Опубліковано: {{ el.date.date() }}</div>
                 <h2 class="article-title">{{ el.title }}</h2>
                 <p class="article-excerpt">{{ el.intro }}</p>

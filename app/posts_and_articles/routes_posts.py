@@ -1,6 +1,6 @@
-from flask import render_template, redirect, url_for
+from flask import render_template, redirect, url_for, abort
 from app import app, db
-from app.models import Article
+from app.models import Article, User
 
 @app.route('/posts')
 def posts():
@@ -10,7 +10,7 @@ def posts():
 
 @app.route('/posts/<int:id>')
 def post_detail(id):
-    article = Article.query.get(id)
+    article = Article.query.get_or_404(id)
     return render_template("post_detail.html", article = article)
 
 

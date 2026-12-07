@@ -32,6 +32,10 @@ def register():
     if request.method == 'POST':
         if not (login and password and password2):
             flash('Заповніть усі поля')
+        elif len(login) < 8:
+            flash('Логін повинен мати щонайменше 8 символів')
+        elif len(password) < 8:
+            flash('Пароль повинен мати щонайменше 8 символів')
         elif password != password2:
             flash('Паролі не співпадають, спробуйте ще раз')
         elif User.query.filter_by(login=login).first():
@@ -41,7 +45,8 @@ def register():
             new_user = User(login=login, password=hash_pwd)
             db.session.add(new_user)
             db.session.commit()
-            return redirect(url_for('login_page'))
+            login_user(new_user)
+            return redirect(url_for('main_page'))
         
     return render_template('register.html')
 
